@@ -1,139 +1,43 @@
-/* ==========================================================
-   MINIMALIST DESIGN SYSTEM & GLOBAL STYLES
-   Portfolio - Mark Jayson Alicman
-   ========================================================== */
-
+/* Black and white design system. Components read these tokens, never raw colours. */
 :root {
-  /* Color Palette - Minimalist Refined Dark */
-  --bg-canvas: #090b10;
-  --bg-surface: #0f121a;
-  --bg-card: rgba(18, 22, 33, 0.65);
-  --bg-card-hover: rgba(26, 32, 48, 0.85);
-  --bg-glass: rgba(12, 15, 23, 0.75);
-  --bg-glass-subtle: rgba(255, 255, 255, 0.03);
+  --black: #000000;
+  --soft: #171717;
+  --charcoal: #292929;
+  --gray: #808080;
+  --light: #e5e5e5;
+  --white: #ffffff;
+  --off: #f8f8f8;
 
-  /* Accents */
-  --accent: #38bdf8;
-  --accent-light: #7dd3fc;
-  --accent-dark: #0284c7;
-  --accent-glow: rgba(56, 189, 248, 0.16);
-  --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
-  --accent-gradient-text: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
-
-  /* Text Colors */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-inverse: #090b10;
-
-  /* Borders & Shadows */
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-card: rgba(255, 255, 255, 0.09);
-  --border-focus: rgba(56, 189, 248, 0.4);
-  --shadow-subtle: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-  --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 25px rgba(56, 189, 248, 0.15);
-
-  /* Typography */
-  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-
-  /* Spacing & Radii */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-full: 9999px;
-  --nav-height: 72px;
+  --font: "Geist", "Segoe UI", system-ui, sans-serif;
+  --page: clamp(1240px, 74vw, 1600px);
+  --gutter: clamp(20px, 4vw, 40px);
+  --radius: 18px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Reset & Box Sizing */
-*, *::before, *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Section themes */
+.theme-light { --bg: var(--white); --fg: var(--black); --muted: rgb(41 41 41 / 0.8); --line: var(--light); --panel: var(--off); --edge: rgb(0 0 0 / 0.2); --track: rgb(0 0 0 / 0.055); --press: var(--charcoal); --cat-line: var(--soft); }
+.theme-dark { --bg: var(--black); --fg: var(--white); --muted: rgb(255 255 255 / 0.7); --line: var(--charcoal); --panel: var(--soft); --edge: rgb(255 255 255 / 0.3); --track: rgb(255 255 255 / 0.12); --press: var(--light); --cat-line: var(--white); }
+.theme-light, .theme-dark { background: var(--bg); color: var(--fg); }
 
-html {
-  font-family: var(--font-main);
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + 20px);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+/* Text and buttons grow a little on big monitors */
+html { font-size: clamp(100%, 0.5rem + 0.5vw, 125%); scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; background: var(--white); }
+html.no-scroll { overflow: hidden; }
+body { min-height: 100vh; overflow-x: clip; font: 400 1rem/1.6 var(--font); color: var(--black); }
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+strong { font-weight: 600; }
+p { text-wrap: pretty; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+::selection { background: var(--black); color: var(--white); }
+:focus-visible { outline: 2px solid var(--gray); outline-offset: 3px; }
+.container { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 
-body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  min-height: 100vh;
-  overflow-x: hidden;
-  position: relative;
-  line-height: 1.6;
-}
-
-/* Subtle Minimalist Background Grid */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 100% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* Custom Selection */
-::selection {
-  background: rgba(56, 189, 248, 0.25);
-  color: #fff;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-canvas);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #1e2433;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #2b3347;
-}
-
-/* Global Link & Button Resets */
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  outline: none;
-}
-
-/* Common Layout Container */
-.container {
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-@media (max-width: 768px) {
-  .container {
-    padding: 0 18px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }

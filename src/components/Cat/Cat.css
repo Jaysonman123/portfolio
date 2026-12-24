@@ -1,0 +1,49 @@
+/* --cat-line comes from the section theme, so the cat reads on black and on white. */
+.cat { display: block; overflow: visible; --look-x: 0px; --look-y: 0px; }
+.cat-black { fill: var(--black); }
+.cat-white { fill: var(--white); }
+.cat-no-fill { fill: none; }
+.cat-line { stroke: var(--cat-line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.cat-stroke-black { stroke: var(--black); stroke-width: 2; stroke-linecap: round; }
+.cat-crease { fill: none; stroke: var(--soft); stroke-width: 2.5; stroke-linecap: round; }
+.cat-iris { fill: var(--light); stroke: var(--black); stroke-width: 3; }
+/* The one soft tint on the site: a pink nose keeps the black patch below it distinct. */
+.cat-nose { fill: #e3a9b0; stroke: var(--black); stroke-width: 1.5; stroke-linejoin: round; }
+.cat-mouth { fill: none; stroke: var(--white); stroke-width: 2.4; stroke-linecap: round; }
+.cat-whisker { fill: none; stroke: var(--black); stroke-width: 1.8; stroke-linecap: round; }
+.cat-lid { fill: none; stroke: var(--black); stroke-width: 4; stroke-linecap: round; }
+.cat-lid-on-black { stroke: var(--white); }
+.cat-leg { fill: var(--white); stroke: var(--cat-line); stroke-width: 3; }
+.cat-far-legs .cat-leg { fill: var(--light); }
+.cat-zzz { fill: var(--cat-line); font: 600 18px var(--font); }
+
+.cat-ear, .cat-eye, .cat-leg, .cat-breathe { transform-box: fill-box; }
+.cat-ear { transform-origin: 60% 100%; }
+.cat-eye { transform-origin: 50% 50%; }
+.cat-leg { transform-origin: 50% 8%; }
+.cat-breathe { transform-origin: 50% 100%; }
+.cat-tail { transform-box: fill-box; transform-origin: 4% 92%; }
+.cat-walking .cat-tail { transform-origin: 92% 92%; }
+.cat-pupil { transform: translate(var(--look-x), var(--look-y)); transition: transform 0.18s ease-out; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cat-eye { animation: cat-blink 5.2s infinite; }
+  .cat-ear { animation: cat-ear 6.4s ease-in-out infinite; }
+  .cat-tail { animation: cat-tail 2.8s ease-in-out infinite alternate; }
+  .cat-breathe { animation: cat-breathe 3.6s ease-in-out infinite alternate; }
+  .cat-leg.a { animation: cat-step 0.9s ease-in-out infinite alternate; }
+  .cat-leg.b { animation: cat-step 0.9s ease-in-out infinite alternate-reverse; }
+  .cat-zzz text { animation: cat-zzz 3.6s ease-in-out infinite; }
+  .cat-zzz text:nth-child(2) { animation-delay: 0.5s; }
+  .cat-zzz text:nth-child(3) { animation-delay: 1s; }
+  :is(a, button, .cat-hover):hover .cat-ear { animation: cat-ear-perk 0.5s ease-in-out 2; }
+  :is(a, button, .cat-hover):hover .cat-tail { animation-duration: 0.9s; }
+}
+
+@keyframes cat-blink { 0%, 45%, 49%, 94%, 100% { transform: scaleY(1); } 47%, 97% { transform: scaleY(0.07); } }
+@keyframes cat-ear { 0%, 72%, 82%, 100% { transform: rotate(0); } 75%, 79% { transform: rotate(-9deg); } 77% { transform: rotate(4deg); } }
+@keyframes cat-ear-perk { 50% { transform: rotate(-10deg) translateY(-2px); } }
+@keyframes cat-tail { from { transform: rotate(-6deg); } to { transform: rotate(9deg); } }
+@keyframes cat-breathe { to { transform: scaleY(1.035); } }
+@keyframes cat-step { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+@keyframes cat-zzz { 0%, 100% { opacity: 0; transform: translateY(6px); } 50% { opacity: 1; transform: none; } }

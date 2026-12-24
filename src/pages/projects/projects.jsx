@@ -82,21 +82,21 @@ function Projects() {
     },
     {
       id: 7,
-      title: "Queuing System in GEAHM",
+      title: "Queuing System in GEAMH",
       description:
         "An efficient patient queuing module integrated within a Hospital Information System to streamline waiting workflows.",
       tag: "Enterprise / Healthcare",
     },
     {
       id: 2,
-      title: "HRIS in GEAHM Hospital",
+      title: "HRIS in GEAMH Hospital",
       description:
         "A comprehensive Human Resource Information System built specifically to manage medical employee records, tracking, and payroll data.",
       tag: "Enterprise / Management",
     },
     {
       id: 1,
-      title: "Clearance System in GEAHM Hospital",
+      title: "Clearance System in GEAMH Hospital",
       description:
         "A digital clearance workflow system for hospital staff and administrators to handle organizational exit processes smoothly.",
       tag: "Workflow / Automation",

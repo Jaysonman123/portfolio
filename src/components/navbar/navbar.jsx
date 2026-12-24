@@ -1,160 +1,150 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { CatHead, Paw, PeekingCat } from "../Cat/Cat.jsx";
+import Button from "../ui/Button.jsx";
 import "./navbar.css";
 
+const NAV_ITEMS = [
+  { name: "About", id: "about" },
+  { name: "Skills", id: "skills" },
+  { name: "Experience", id: "experience" },
+  { name: "Projects", id: "projects" },
+  { name: "Certificates", id: "certificates" },
+  { name: "Contact", id: "contact" },
+];
+
 function Navbar() {
-  const [activeSection, setActiveSection] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
+  const [pastFirstScreen, setPastFirstScreen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const navItems = [
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Experience", href: "#experience" },
-    { name: "Projects", href: "#projects" },
-    { name: "Certificates", href: "#certificates" },
-    { name: "Contact", href: "#contact" },
-  ];
-
-  // Navbar is always visible via CSS - no entrance animation needed
+  const [active, setActive] = useState("");
+  const jumpUntil = useRef(0);
+  const { pathname } = useLocation();
 
   useEffect(() => {
+    let last = window.scrollY;
+    let pageHeight = document.documentElement.scrollHeight;
     const handleScroll = () => {
-      // Toggle sticky blur elevation
-      if (window.scrollY > 40) {
-        setScrolled(true);
+      const y = window.scrollY;
+      const now = performance.now();
+      const height = document.documentElement.scrollHeight;
+      const resized = height !== pageHeight;
+      pageHeight = height;
+      setScrolled(y > 8);
+      setPastFirstScreen(y > window.innerHeight * 0.8);
+      if (y < 80) {
+        setHidden(false);
+      } else if (resized) {
+        // A tab changed the page height and the browser adjusted the position: nobody scrolled
+      } else if (now < jumpUntil.current) {
+        // Travelling to a clicked link: stay away so the section heading arrives uncovered
+        jumpUntil.current = Math.max(jumpUntil.current, now + 200);
+        setHidden(true);
+      } else if (Math.abs(y - last) < 8) {
+        return; // Ignore tiny movements
       } else {
-        setScrolled(false);
+        setHidden(y > last);
       }
-
-      // ScrollSpy logic
-      const sections = ["hero", "about", "skills", "experience", "projects", "certificates", "contact"];
-      const scrollPosition = window.scrollY + 140;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const sectionEl = document.getElementById(sections[i]);
-        if (sectionEl) {
-          const top = sectionEl.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(sections[i]);
-            break;
-          }
-        }
-      }
+      last = y;
     };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleNavClick = (e, href) => {
-    e.preventDefault();
+  // The active link is the section that crosses the middle of the screen
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ isIntersecting, target }) =>
+          setActive((id) => (isIntersecting ? target.id : id === target.id ? "" : id))
+        ),
+      { rootMargin: "-45% 0px -55% 0px" }
+    );
+    NAV_ITEMS.forEach(({ id }) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (e) => e.key === "Escape" && setMenuOpen(false);
+    const desktop = window.matchMedia("(min-width: 961px)");
+    const closeOnDesktop = () => setMenuOpen(false);
+    document.documentElement.classList.add("no-scroll");
+    window.addEventListener("keydown", close);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.documentElement.classList.remove("no-scroll");
+      window.removeEventListener("keydown", close);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [menuOpen]);
+
+  const jump = () => {
+    jumpUntil.current = performance.now() + 600;
     setMenuOpen(false);
-    const targetId = href.replace("#", "");
-    const targetEl = document.getElementById(targetId);
-    if (targetEl) {
-      targetEl.scrollIntoView({ behavior: "smooth" });
-    }
   };
 
-  const scrollToTop = (e) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const links = (className) =>
+    NAV_ITEMS.map((item, i) => (
+      <li key={item.id} style={{ "--i": i }}>
+        <a
+          href={`#${item.id}`}
+          className={className}
+          aria-current={active === item.id || undefined}
+          onClick={jump}
+        >
+          {item.name}
+          <Paw className="nav-paw" />
+        </a>
+      </li>
+    ));
 
   return (
-    <header className={`navbar-header ${scrolled ? "scrolled" : ""}`}>
-      <div className="navbar-container">
-        {/* Brand Logo */}
-        <a href="#hero" onClick={scrollToTop} className="navbar-brand">
-          <span className="brand-symbol">M</span>
-          <span className="brand-text">Jayson Alicman</span>
-          <span className="brand-dot"></span>
-        </a>
-
-        {/* Desktop Navigation Links */}
-        <nav className="desktop-nav">
-          <ul className="nav-list">
-            {navItems.map((item) => {
-              const sectionId = item.href.replace("#", "");
-              const isActive = activeSection === sectionId;
-              return (
-                <li key={item.name} className="nav-item">
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={`nav-link ${isActive ? "active" : ""}`}
-                  >
-                    {item.name}
-                    {isActive && <span className="active-pill" />}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        {/* CTA Button */}
-        <div className="navbar-cta-wrapper">
-          <a
-            href="#contact"
-            onClick={(e) => handleNavClick(e, "#contact")}
-            className="navbar-cta-btn"
-          >
-            <span>Let's Talk</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+    <header
+      className={`navbar theme-light ${scrolled ? "scrolled" : ""} ${hidden && !menuOpen ? "hidden" : ""} ${menuOpen ? "menu-open" : ""}`}
+    >
+      <div className="navbar-bar">
+        <div className="container navbar-row">
+          <a href="#hero" className="navbar-brand" onClick={() => setMenuOpen(false)}>
+            <CatHead className="brand-cat" />
+            <span>Jayson Alicman</span>
           </a>
-        </div>
 
-        {/* Hamburger Toggle for Mobile */}
-        <button
-          className={`hamburger-btn ${menuOpen ? "open" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+          <nav className="desktop-nav" aria-label="Main">
+            <ul>{links("nav-link")}</ul>
+          </nav>
 
-      {/* Mobile Drawer Navigation */}
-      <div className={`mobile-drawer ${menuOpen ? "open" : ""}`}>
-        <div className="mobile-drawer-content">
-          <ul className="mobile-nav-list">
-            {navItems.map((item) => {
-              const sectionId = item.href.replace("#", "");
-              const isActive = activeSection === sectionId;
-              return (
-                <li key={item.name}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={`mobile-nav-link ${isActive ? "active" : ""}`}
-                  >
-                    {item.name}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+          <Button variant="primary" small href="#contact" className="navbar-cta" onClick={jump}>Let's Talk</Button>
 
-          <div className="mobile-drawer-footer">
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, "#contact")}
-              className="mobile-cta-btn"
-            >
-              Get In Touch
-            </a>
-          </div>
+          <button
+            type="button"
+            className="icon-btn menu-btn"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+          >
+            <span></span>
+            <span></span>
+          </button>
         </div>
       </div>
+
+      <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile">
+        <ul>{links("mobile-link")}</ul>
+        <Button variant="primary" href="#contact" icon="right" onClick={jump}>Let's Talk</Button>
+        <PeekingCat className="mobile-menu-cat" />
+      </nav>
+
+      {/* Shares the menu's timing: away while reading down, back when scrolling up */}
+      <a href="#hero" className={`icon-btn to-top ${pastFirstScreen && !hidden && !menuOpen ? "visible" : ""}`} aria-label="Back to top">
+        <CatHead />
+      </a>
     </header>
   );
 }

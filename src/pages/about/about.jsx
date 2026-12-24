@@ -186,9 +186,9 @@ function About() {
         <div className="ojt-container">
           <div className="ojt-content ojt-animate-item">
             <h2>Tech Lead & Head Developer</h2>
-            <h3>GEAHM Hospital</h3>
+            <h3>GEAMH Hospital</h3>
             <p>
-              During my On-the-Job Training (OJT) at GEAHM Hospital, I served as the 
+              During my On-the-Job Training (OJT) at GEAMH Hospital, I served as the 
               <strong> Tech Lead and Head Developer </strong> of our development team. 
               I was responsible for leading the planning, development, testing, and implementation 
               of multiple systems while coordinating with my teammates to ensure projects were completed 

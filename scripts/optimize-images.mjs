@@ -9,7 +9,7 @@ const OUT = path.join(ASSETS, "web");
 const SIZES = { thumb: 720, full: 1600 };
 const IMAGE = /\.(png|jpe?g|webp)$/i;
 const SINGLE_FILES = [
-  "profile.jpg", "bg2.jpg", "cert_asp.jpg", "isite_cpp.jpg",
+  "profile.jpg", "graduate.jpg", "bg2.jpg", "cert_asp.jpg", "isite_cpp.jpg",
   "isite_top.jpg", "python_3rd.jpg", "Egov_top_5.png",
 ];
 // Crop values are fractions of the picture: [left, top, right, bottom].

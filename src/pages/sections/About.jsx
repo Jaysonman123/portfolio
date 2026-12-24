@@ -43,9 +43,9 @@ export default function About() {
   return (
     <section id="about" className="theme-light">
       <div className="layer">
-        <div className="container split">
+        <div className="container split profile">
           <figure className="portrait" data-reveal>
-            <div><img src={image("profile").full} alt="Mark Jayson Alicman" width="953" height="960" loading="lazy" /></div>
+            <div><img src={image("graduate").full} alt="Mark Jayson Alicman in a graduation gown" width="854" height="1280" loading="lazy" /></div>
             <figcaption>
               <strong>Mark Jayson Alicman</strong>
               <span className="note">Programmer · Full-Stack Developer · Tech Lead</span>
@@ -69,6 +69,14 @@ export default function About() {
             </div>
 
             <dl className="facts" data-reveal>
+              <div className="fact-wide">
+                <dt>Education</dt>
+                <dd>
+                  <strong>Bachelor of Science in Information Technology</strong>
+                  <span>Cavite State University (CvSU) — Trece Martires Campus · Batch 2025–2026</span>
+                  <span className="note">{COURSEWORK.join(" · ")}</span>
+                </dd>
+              </div>
               <div><dt>Location</dt><dd>Sabang, Naic, Cavite, Philippines</dd></div>
               <div><dt>Age &amp; Birthdate</dt><dd>{ageToday()} Years Old (October 21, 2002)</dd></div>
               <div><dt>Primary Focus</dt><dd>Full-Stack Web &amp; AI Systems</dd></div>
@@ -84,33 +92,16 @@ export default function About() {
         </div>
       </div>
 
-      <div className="layer">
+      <div className="layer theme-dark">
         <ul className="container focus-areas">
           {FOCUS_AREAS.map(({ title, detail, art }) => (
             <li key={title} className="cat-hover" data-reveal>
-              <div className="focus-art" aria-hidden="true">{art}</div>
+              <div className="focus-art theme-light" aria-hidden="true">{art}</div>
               <h3>{title}</h3>
               <p>{detail}</p>
             </li>
           ))}
         </ul>
-      </div>
-
-      <div className="layer theme-dark">
-        <div className="container split split-flip">
-          <div>
-            <SectionHead title="Education" sub="Academic Foundation" />
-            <h3 className="degree" data-reveal>Bachelor of Science in Information Technology</h3>
-            <div className="prose" data-reveal>
-              <p>Cavite State University (CvSU) — Trece Martires Campus</p>
-              <p>Batch 2025–2026</p>
-            </div>
-            <ul className="coursework" aria-label="Core academic focus" data-reveal>
-              {COURSEWORK.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </div>
-          <img className="education-photo" src={image("bg2").full} alt="Following an ASP.NET lesson at a computer" loading="lazy" data-reveal />
-        </div>
       </div>
     </section>
   );

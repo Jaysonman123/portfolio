@@ -1,5 +1,5 @@
 // Makes small WebP copies of the original photos for the website.
-// Run `npm run images` after adding pictures to src/assets/{ojt,capstone,project}.
+// Run `npm run images` after adding pictures to src/assets/{ojt,capstone,egov,project}.
 import { mkdir, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
@@ -10,12 +10,13 @@ const SIZES = { thumb: 720, full: 1600 };
 const IMAGE = /\.(png|jpe?g|webp)$/i;
 const SINGLE_FILES = [
   "profile.jpg", "graduate.jpg", "bg2.jpg", "cert_asp.jpg", "isite_cpp.jpg",
-  "isite_top.jpg", "python_3rd.jpg", "Egov_top_5.png",
+  "isite_top.jpg", "python_3rd.jpg", "Egov_top_5.png", "cvsu_egov_award.jpg",
+  // Learning journey: the still picture of each clip in web/video, and the clearest build photos
+  ...["robot-car", "rfid-reader", "face-recognition", "ai-video", "game-automation", "scanwork",
+    "IMG20250107163836", "IMG20250107164027", "IMG20250116212157"].map((name) => `journey/${name}.jpg`),
 ];
-// Crop values are fractions of the picture: [left, top, right, bottom].
-// This one is a whole desktop with a private browser tab, so only the app itself is kept.
-const CROPS = { "project/burrito/images/image.png": [0, 0.0937, 1, 0.9527] };
 
+// Crop values are fractions of the picture: [left, top, right, bottom].
 const cropBox = ({ width, height }, [left, top, right, bottom]) => ({
   left: Math.round(width * left),
   top: Math.round(height * top),
@@ -47,35 +48,36 @@ async function collect(dir) {
     .filter((file) => !PRIVATE_FILES.has(file.replaceAll("\\", "/")));
 }
 
-const files = [...SINGLE_FILES, ...(await Promise.all(["ojt", "capstone", "project"].map(collect))).flat()];
+const files = [...SINGLE_FILES, ...(await Promise.all(["ojt", "capstone", "egov", "project"].map(collect))).flat()];
 let made = 0;
 
 for (const file of files) {
   const source = path.join(ASSETS, file);
   const { mtimeMs } = await stat(source);
-  const crop = CROPS[file.replaceAll("\\", "/")];
   for (const [size, width] of Object.entries(SIZES)) {
     const target = path.join(OUT, size, file.replace(IMAGE, ".webp"));
     const existing = await stat(target).catch(() => null);
     if (existing && existing.mtimeMs >= mtimeMs) continue;
     await mkdir(path.dirname(target), { recursive: true });
-    const picture = sharp(source).rotate();
-    if (crop) picture.extract(cropBox(await sharp(source).metadata(), crop));
-    await picture.resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(target);
+    await sharp(source).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 78 }).toFile(target);
     made += 1;
   }
 }
 
 // Project card covers: cropped to the app itself, without browser tabs or the taskbar.
 const COVER_SIZE = { width: 1400, height: 700 };
-// The two featured projects have a wider card
+// The featured projects have a wider card
 const WIDE = { width: 1400, height: 609, fit: "cover", position: "left top" };
 const BROWSER = [0.035, 0.0985, 0.998, 0.942];
 const COVERS = {
-  burrito: ["image.png", [0, 0.099, 0.999, 0.875], WIDE],
-  // Closer crops: the finalists' names, and the chatbot's welcome screen for the tall Highlights card
-  "egov-finalists": ["Egov_top_5.png", [0, 0.252, 1, 0.725], { width: 526 }],
-  "burrito-welcome": ["image.png", [0.325, 0.235, 0.862, 0.885], { width: 1000 }],
+  flooddicontrol: ["flooddicontrol_cover.png", [0.08, 0, 0.92, 0.966]],
+  scanwork: ["project/scanwork/images/1-home.png", [0, 0, 1, 1], WIDE],
+  burrito: ["burrito_cover.png", [0, 0, 1, 1], WIDE],
+  // Closer crops: the hackathon team, and the chatbot's mascot for the tall Highlights card
+  "egov-team": ["egov/team.jpg", [0, 0.415, 1, 0.945], { width: 1100 }],
+  // The medal and certificate, without the seats around them
+  "cvsu-medal": ["cvsu_egov_award.jpg", [0, 0.3, 1, 0.795], { width: 1100 }],
+  "burrito-welcome": ["project/burrito/images/day.png", [0.427, 0.12, 0.771, 0.52], { width: 660 }],
   lilyanz: ["web/full/project/lilyanz/images/hardware.webp", [0, 0.025, 1, 0.36], WIDE],
   Incident: ["project/Incident/images/Screenshot 2026-06-12 113001.png", [0, 0.032, 1, 0.98]],
   Clearance: ["project/Clearance/images/Screenshot 2026-07-04 203121.png", BROWSER],

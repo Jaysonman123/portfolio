@@ -32,7 +32,9 @@
 
 .mobile-menu { display: none; }
 
-.to-top { position: fixed; right: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); width: 54px; height: 54px; border-color: var(--line); box-shadow: 0 8px 24px rgb(0 0 0 / 0.14); opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity 0.3s, transform 0.5s var(--ease), visibility 0s 0.3s, border-color 0.3s; }
+.to-top { position: fixed; right: var(--float); bottom: calc(var(--float) + 66px); width: 54px; height: 54px; border-color: var(--line); box-shadow: 0 8px 24px rgb(0 0 0 / 0.14); opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity 0.3s, transform 0.5s var(--ease), visibility 0s 0.3s, border-color 0.3s; }
+/* The chat bubble left the corner, so the cat takes its place */
+.chat-moved .to-top { bottom: var(--float); }
 .to-top.visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .to-top:hover { background: var(--bg); border-color: var(--fg); }
 .to-top .cat { width: 34px; }

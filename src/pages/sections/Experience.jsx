@@ -3,12 +3,16 @@ import Button from "../../components/ui/Button.jsx";
 import FilterBar from "../../components/ui/FilterBar.jsx";
 import SectionHead from "../../components/ui/SectionHead.jsx";
 import alicmanEgovPdf from "../../assets/Alicman_Egov.pdf";
+import Icon from "../../components/ui/Icon.jsx";
 import { coverFor, image, imagesIn } from "../../data/images.js";
+import { journey } from "../../data/journey.js";
+import { egovPhotos } from "../../data/portfolio.js";
 
 const TABS = [
-  { id: "ojt", label: "OJT: GEAMH Hospital" },
-  { id: "capstone", label: "Capstone: Face Recognition" },
-  { id: "achievements", label: "Awards & Recognition" },
+  { id: "ojt", label: "Hospital OJT" },
+  { id: "capstone", label: "Capstone" },
+  { id: "achievements", label: "Awards" },
+  { id: "journey", label: "Learning Journey" },
 ];
 
 const JOBS = {
@@ -97,9 +101,18 @@ const AWARDS = [
     source: "eGov Philippines · Team DevOops",
     description:
       "Competed in the national eGov PH Hackathon 2026 as Team DevOops and achieved Top 5 Finalist standing nationwide, developing and pitching innovative e-governance digital solutions on the national stage.",
-    image: image("Egov_top_5"),
-    cover: coverFor("egov-finalists"),
+    images: egovPhotos,
+    cover: coverFor("egov-team"),
     pdf: alicmanEgovPdf,
+  },
+  {
+    title: "Gold Medalist Recognition\u00a0- eGov Hackathon",
+    badge: "Gold Medal · University Recognition",
+    source: "CvSU Trece Martires City Campus",
+    description:
+      "Awarded a gold medal and certificate by the university for the Top 5 finish in the eGov PH Hackathon, in recognition of innovation, technical aptitude, and teamwork. Given on December 14, 2026, during the campus's 21st Foundation Days.",
+    image: image("cvsu_egov_award"),
+    cover: coverFor("cvsu-medal"),
   },
 ];
 
@@ -161,6 +174,26 @@ function Job({ job, onOpen }) {
   );
 }
 
+function Journey({ onOpen }) {
+  return (
+    <div className="card-row journey tab-in">
+      {journey.map(({ date, title, description, images }) => (
+        <article key={title} className="card">
+          <button type="button" className="photo" aria-label={`Watch: ${title}`} onClick={() => onOpen({ title, tag: date, description, images })}>
+            <img src={images[0].thumb} alt="" loading="lazy" />
+            <span className="badge"><Icon name="play" size={14} /> {images.length > 1 ? images.length : "Video"}</span>
+          </button>
+          <div>
+            <p className="card-meta">{date}</p>
+            <h3>{title}</h3>
+            <p className="note">{description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export default function Experience({ onOpen }) {
   const [tab, setTab] = useState("ojt");
 
@@ -171,7 +204,8 @@ export default function Experience({ onOpen }) {
           <FilterBar label="Choose experience" tabs={TABS} value={tab} onChange={setTab} />
         </SectionHead>
 
-        {tab === "achievements" ? (
+        {tab === "journey" && <Journey onOpen={onOpen} />}
+        {tab === "achievements" && (
           <div className="card-row awards tab-in">
             {AWARDS.map((award) => (
               <article key={award.title} className="card">
@@ -179,9 +213,10 @@ export default function Experience({ onOpen }) {
                   type="button"
                   className={award.cover ? "photo" : "photo whole"}
                   aria-label={`Enlarge: ${award.title}`}
-                  onClick={() => onOpen({ title: award.title, tag: award.badge, description: award.description, images: [award.image] })}
+                  onClick={() => onOpen({ title: award.title, tag: award.badge, description: award.description, images: award.images ?? [award.image] })}
                 >
                   <img src={award.cover ?? award.image.thumb} alt={award.title} loading="lazy" />
+                  {award.images && <span className="badge"><Icon name="images" size={14} /> {award.images.length}</span>}
                 </button>
                 <div>
                   <h3>{award.title}</h3>
@@ -192,9 +227,8 @@ export default function Experience({ onOpen }) {
               </article>
             ))}
           </div>
-        ) : (
-          <Job key={tab} job={JOBS[tab]} onOpen={onOpen} />
         )}
+        {JOBS[tab] && <Job key={tab} job={JOBS[tab]} onOpen={onOpen} />}
       </div>
     </section>
   );

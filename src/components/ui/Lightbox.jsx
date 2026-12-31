@@ -9,6 +9,8 @@ export default function Lightbox({ item, onClose }) {
   const [index, setIndex] = useState(item.index ?? 0);
   const { images, title, tag, description, liveUrl } = item;
   const many = images.length > 1;
+  const current = images[index];
+  const label = current.caption ?? `${title}, image ${index + 1} of ${images.length}`;
   const step = (by) => setIndex((i) => (i + by + images.length) % images.length);
 
   useEffect(() => {
@@ -56,23 +58,27 @@ export default function Lightbox({ item, onClose }) {
 
         <div className="lightbox-stage">
           {many && <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label="Previous image"><Icon name="prev" /></button>}
-          <img key={index} src={images[index].full} alt={`${title}, image ${index + 1} of ${images.length}`} />
+          {current.video
+            ? <video key={index} src={current.video} poster={current.full} aria-label={label} controls autoPlay muted loop playsInline />
+            : <img key={index} src={current.full} alt={label} />}
           {many && <button type="button" className="icon-btn" onClick={() => step(1)} aria-label="Next image"><Icon name="next" /></button>}
         </div>
 
         <footer>
           {description && <p>{description}</p>}
+          {(many || current.caption) && (
+            <p className="lightbox-count" aria-live="polite">
+              {[current.caption, many && `${current.video ? "Video" : "Image"} ${index + 1} of ${images.length}`].filter(Boolean).join(" · ")}
+            </p>
+          )}
           {many && (
-            <>
-              <p className="lightbox-count" aria-live="polite">Image {index + 1} of {images.length}</p>
-              <div className="lightbox-thumbs">
-                {images.map((img, i) => (
+            <div className="lightbox-thumbs">
+              {images.map((img, i) => (
                   <button key={img.thumb} type="button" aria-label={`Show image ${i + 1}`} aria-current={i === index || undefined} onClick={() => setIndex(i)}>
                     <img src={img.thumb} alt="" loading="lazy" />
                   </button>
                 ))}
               </div>
-            </>
           )}
         </footer>
       </div>

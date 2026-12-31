@@ -1,4 +1,5 @@
 import Button from "../../components/ui/Button.jsx";
+import Icon from "../../components/ui/Icon.jsx";
 import SectionHead from "../../components/ui/SectionHead.jsx";
 import { certificatesData } from "../../data/portfolio.js";
 
@@ -14,9 +15,10 @@ export default function Certificates({ onOpen }) {
                 type="button"
                 className={cert.cover ? "photo" : "photo whole"}
                 aria-label={`Enlarge: ${cert.title}`}
-                onClick={() => onOpen({ title: cert.title, tag: "Verification Document", description: cert.desc, images: [cert.image] })}
+                onClick={() => onOpen({ title: cert.title, tag: cert.images ? "Event Photos" : "Verification Document", description: cert.desc, images: cert.images ?? [cert.image] })}
               >
                 <img src={cert.cover ?? cert.image.thumb} alt={cert.title} loading="lazy" />
+                {cert.images && <span className="badge"><Icon name="images" size={14} /> {cert.images.length}</span>}
               </button>
               <div>
                 <h3>{cert.title}</h3>

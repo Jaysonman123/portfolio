@@ -59,7 +59,7 @@
 .lightbox h2 { font-size: clamp(1.125rem, 2vw, 1.5rem); }
 .lightbox header p, .lightbox footer > p { color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
 .lightbox-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.lightbox-stage img { flex: 1; min-width: 0; height: 100%; object-fit: contain; animation: fade 0.35s; }
+.lightbox-stage :is(img, video) { flex: 1; min-width: 0; height: 100%; object-fit: contain; animation: fade 0.35s; }
 .lightbox footer { text-align: center; }
 .lightbox footer > p:first-child { max-width: 90ch; margin: 0 auto; }
 .lightbox footer .lightbox-count { margin: 6px 0 10px; color: var(--fg); font-weight: 500; }

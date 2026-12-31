@@ -67,12 +67,12 @@ export default function Projects({ onOpen }) {
         <SectionHead title="Featured Projects">
           <FilterBar label="Filter projects" tabs={projectTabs} value={filter} onChange={setFilter} />
         </SectionHead>
-        <div className="project-grid" style={{ "--columns": shown.length === 3 ? 3 : 4 }}>
+        <div className="project-grid" style={{ "--columns": shown.length === 4 ? 4 : 3 }}>
           {shown.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
-              wide={project.isFeatured && (filter === "All" || filter === "Live")}
+              wide={project.isFeatured && filter === "All"}
               onOpen={onOpen}
             />
           ))}

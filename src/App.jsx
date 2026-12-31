@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/navbar/navbar.jsx";
 import Footer from "./components/footer/footer.jsx";
+import Chat from "./components/chat/Chat.jsx";
 import SinglePagePortfolio from "./pages/SinglePagePortfolio.jsx";
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer />
+      <Chat />
     </BrowserRouter>
   );
 }

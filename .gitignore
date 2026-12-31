@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Original journey videos: about 400 MB, too big for GitHub. The site uses the small clips in src/assets/web/video
+src/assets/journey/*.mp4

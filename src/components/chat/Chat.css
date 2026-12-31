@@ -1,0 +1,45 @@
+/* --y is the height the visitor dragged the bubble to. The clamp keeps it on the screen and below the menu. */
+.chat-launcher {
+  position: fixed; z-index: 40; bottom: clamp(var(--float), var(--y), calc(100dvh - 140px)); width: 54px; height: 54px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.14); touch-action: none; user-select: none; -webkit-touch-callout: none;
+}
+.chat-launcher.dragging { cursor: grabbing; box-shadow: 0 16px 36px rgb(0 0 0 / 0.3); }
+:is(.chat, .chat-launcher).on-right { right: var(--float); }
+:is(.chat, .chat-launcher).on-left { left: var(--float); }
+
+.chat {
+  --h: min(36rem, calc(100dvh - 2 * var(--float)));
+  position: fixed; z-index: 60; bottom: clamp(var(--float), var(--y), calc(100dvh - var(--h) - var(--float)));
+  display: flex; flex-direction: column; width: min(25rem, calc(100vw - 2 * var(--float))); height: var(--h);
+  overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 64px rgb(0 0 0 / 0.28);
+  transform-origin: 100% 100%; animation: chat-in 0.4s var(--ease);
+}
+.chat.on-left { transform-origin: 0 100%; }
+.chat header { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 18px; border-bottom: 1px solid var(--line); }
+.chat header .cat { width: 38px; flex: none; }
+.chat header div { flex: 1; min-width: 0; }
+.chat h2 { font-size: 1.0625rem; }
+.chat header p { color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
+
+.chat-log { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.chat-log > p { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 0.9375rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-reply { background: var(--track); border-bottom-left-radius: 5px !important; }
+.chat-question { align-self: flex-end; background: var(--fg); color: var(--bg); border-bottom-right-radius: 5px !important; }
+.chat-log a { text-decoration: underline; text-underline-offset: 3px; }
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chat-dots { display: inline-flex; gap: 5px; padding: 6px 0; }
+.chat-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--fg); animation: chat-dot 1s ease-in-out infinite alternate; }
+.chat-dots i:nth-child(2) { animation-delay: 0.2s; }
+.chat-dots i:nth-child(3) { animation-delay: 0.4s; }
+
+.chat form { display: flex; gap: 8px; padding: 12px 14px 0; border-top: 1px solid var(--line); }
+/* 16px or more keeps iPhones from zooming in on the field */
+.chat input { flex: 1; min-width: 0; height: 46px; padding: 0 18px; border: 1px solid var(--edge); border-radius: 999px; background: var(--bg); color: var(--fg); font: inherit; }
+.chat input:focus-visible { outline: none; border-color: var(--fg); }
+.chat form .icon-btn { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chat form .icon-btn:disabled { opacity: 0.3; cursor: default; }
+.chat-note { padding: 8px 14px 12px; color: var(--muted); font-size: 0.8125rem; line-height: 1.4; text-align: center; }
+
+@keyframes chat-in { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+@keyframes chat-dot { from { opacity: 0.25; } }

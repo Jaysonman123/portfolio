@@ -10,8 +10,8 @@ const HIGHLIGHTS = [
     value: "Live",
     href: "#projects",
     img: coverFor("burrito-welcome"),
-    // Shown whole, on the app's own background colour
-    style: { objectFit: "contain", background: "#f8fafc" },
+    // Shown whole, on the app's own sky colour
+    style: { objectFit: "contain", background: "#93dcf5" },
   },
   {
     category: "E-Commerce",
@@ -42,8 +42,8 @@ const HIGHLIGHTS = [
     label: "eGov Hackathon (DevOops)",
     value: "Top 5",
     href: "#certificates",
-    img: image("Egov_top_5").full,
-    style: { objectPosition: "50% 46%" },
+    img: image("egov/team").full,
+    style: { objectPosition: "46% 100%" },
   },
 ];
 
@@ -61,7 +61,7 @@ export default function Highlights() {
             <dd>10+ Deployed Systems</dd>
             <dd className="stats-note">Production web apps, AI pipelines, and enterprise tools built end-to-end.</dd>
           </div>
-          <div><dt>Live Apps</dt><dd>2 Public</dd></div>
+          <div><dt>Live Apps</dt><dd>4 Public</dd></div>
           <div><dt>Recognition</dt><dd>Top 3 &amp; 5</dd></div>
         </dl>
 

@@ -2,6 +2,7 @@ import alicmanEgovPdf from "../assets/Alicman_Egov.pdf";
 import { coverFor, image } from "./images.js";
 
 export const tickerItems = [
+  "ScanWork Camera Inventory & POS (Live)",
   "Burrito AI Multi-Model Assistant (Live)",
   "Lilyanz Hardware E-Commerce (Live)",
   "Python & AI Systems",
@@ -105,13 +106,26 @@ export const skillTabs = [
 
 export const projectsData = [
   {
+    id: 10,
+    title: "ScanWork — Camera Inventory & Point of Sale",
+    category: "AI",
+    categoryLabel: "Inventory & POS · Live App",
+    status: "Live Product",
+    tag: "React.js · Image Recognition · Point of Sale · Excel Reports",
+    description: "An inventory and point of sale web app that recognizes products from their photos, so shops can sell and count stock with just a camera and no barcodes. Stock updates with every sale, with low-stock warnings, Excel sales reports, and employee accounts.",
+    metrics: "Live at scanwork.cloud · AI Inventory Recognition",
+    liveUrl: "https://scanwork.cloud/",
+    isLive: true,
+    isFeatured: true,
+  },
+  {
     id: 9,
     title: "Burrito AI — Intelligent Multi-Model Assistant",
     category: "AI",
     categoryLabel: "AI Chatbot · Live App",
     status: "Featured AI Project",
-    tag: "React.js · Multi-Model LLMs · Streaming Completions · Voice Dictation",
-    description: "A next-generation multi-model AI chatbot workspace engineered by Mark Jayson Alicman. Features real-time streaming completions, dynamic multi-model LLM routing (GPT-4o, Claude 3.5 Sonnet, Gemini Pro), syntax code highlighting, voice dictation, customizable theme switching, and persistent conversational workspaces.",
+    tag: "React.js · Multi-Model LLMs · Streaming Replies · Vercel Functions",
+    description: "A friendly cartoon AI chatbot with its own burrito mascot, designed and built by Mark Jayson Alicman. Replies stream in live, with automatic fallback between AI models and a private server function that keeps the API key safe. Includes saved chats, message editing, reply regeneration, code blocks, and animated day and night themes.",
     metrics: "Live on Vercel · Multi-Model AI Assistant",
     liveUrl: "https://burritoai.vercel.app/",
     // sourceUrl shows the "Source Code" button. Add it to any project with a public repo.
@@ -131,6 +145,18 @@ export const projectsData = [
     liveUrl: "https://lilyanz-ecom.vercel.app/",
     isLive: true,
     isFeatured: true,
+  },
+  {
+    id: 11,
+    title: "FloodDiControl: The Fireworks Edition",
+    category: "Web",
+    categoryLabel: "Interactive Satire · Live App",
+    status: "New Year Special",
+    tag: "React.js · Canvas Animation · Web Audio",
+    description: "An online paputok for the New Year, and a playful satire on flood control projects in the news. Visitors light virtual firecrackers on three cartoon projects in Bulacan, Quezon City, and Cebu, with animated fireworks, sound effects, and links to the news reports.",
+    metrics: "Live on Vercel · Online Paputok",
+    liveUrl: "https://flooddicontrol.vercel.app/",
+    isLive: true,
   },
   {
     id: 3,
@@ -214,6 +240,13 @@ export const projectTabs = [
   { id: "Web", label: "Web Applications" },
 ];
 
+export const egovPhotos = [
+  { ...image("egov/team"), caption: "Team DevOops at the eGov PH Hackathon 2026" },
+  { ...image("egov/top-5-winners"), caption: "On stage with the Top 5 winning teams" },
+  { ...image("egov/award-check"), caption: "The \u20b1100,000 award grant for the Top 30 finalist teams, September 21, 2026" },
+  { ...image("Egov_top_5"), caption: "The Top 5 announcement, with Team DevOops on the list" },
+];
+
 export const certificatesData = [
   {
     image: image("cert_asp"),
@@ -243,12 +276,22 @@ export const certificatesData = [
     desc: "Recognized as a Top 5 Finalist in the national eGov PH Hackathon 2026 with Team DevOops, presenting innovative public sector digital systems and governance automation on the national stage.",
     isPdf: true,
     pdfLink: alicmanEgovPdf,
-    image: image("Egov_top_5"),
-    cover: coverFor("egov-finalists"),
+    images: egovPhotos,
+    cover: coverFor("egov-team"),
+  },
+  {
+    title: "Gold Medalist Recognition\u00a0- eGov Hackathon",
+    issuer: "Cavite State University - Trece Martires City",
+    date: "December 14, 2026",
+    desc: "Gold medal and certificate from the university for the Top 5 finish in the eGov PH Hackathon, given during the campus's 21st Foundation Days.",
+    image: image("cvsu_egov_award"),
+    cover: coverFor("cvsu-medal"),
   },
 ];
 
 export const folderMapping = {
+  11: "flooddicontrol",
+  10: "scanwork",
   9: "burrito",
   8: "lilyanz",
   3: "Incident",
